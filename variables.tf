@@ -20,6 +20,9 @@ Optional:
             - log_group (optional)
             - log_stream (optional)
         - disabled (optional, block):
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -44,6 +47,10 @@ EOT
       disabled = optional(list(object({
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
